@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic Speed - اللاذقية | توصيل سريع كالبرق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #0052a3;
+            --primary-light: #b3d9ff;
+            --secondary: #1a3b5d;
+            --accent: #00ccff;
+            --light: #f0f8ff;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --gray-light: #e6f2ff;
+            --success: #28a745;
+            --warning: #ffc107;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --box-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الشريط العلوي */
+        header {
+            background-color: #fff;
+            box-shadow: var(--box-shadow);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-scrolled {
+            padding: 0.7rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .login-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .login-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 12rem 0 6rem;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,261.3C672,256,768,224,864,197.3C960,171,1056,149,1152,165.3C1248,181,1344,235,1392,261.3L1440,288L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            background-color: white;
+            color: var(--primary);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* قسم المميزات */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .features {
+            background-color: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            background-color: var(--light);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .feature-icon i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon i {
+            color: white;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* قسم كيفية الطلب */
+        .how-to-order {
+            background-color: var(--light);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 10px rgba(0, 102, 204, 0.2);
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .step p {
+            color: var(--gray);
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        /* قسم التطبيق */
+        .app-section {
+            background: linear-gradient(to left, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .app-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .app-text {
+            flex: 1;
+        }
+
+        .app-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .app-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .app-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .app-btn i {
+            font-size: 1.5rem;
+        }
+
+        /* التذييل */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 992px) {
+            .steps-container {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            
+            .steps-container::before {
+                display: none;
+            }
+            
+            .app-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .app-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 10rem 0 4rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes sonicRun {
+            0% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(-10px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .sonic-run {
+            animation: sonicRun 0.5s infinite;
+        }
+
+        /* Order Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+            background-color: var(--gray-light);
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2);
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* قسم الطلبات السابقة */
+        .orders-section {
+            background-color: #fff;
+        }
+
+        .orders-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .order-toggle {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 2rem;
+        }
+
+        .order-toggle:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .orders-list {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .orders-list.active {
+            display: block;
+        }
+
+        .order-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--box-shadow);
+            border-right: 4px solid var(--primary);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .order-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background-color: #cce7ff;
+            color: #004085;
+        }
+
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-confirmed {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .order-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .order-value {
+            font-weight: 500;
+        }
+
+        .delivery-charge {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* إشعارات */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1rem 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-right: 4px solid var(--success);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: transform 0.5s ease;
+            max-width: 350px;
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            color: var(--success);
+            font-size: 1.5rem;
+        }
+
+        .notification-content h4 {
+            margin-bottom: 0.25rem;
+            color: var(--secondary);
+        }
+
+        .notification-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .notification.warning {
+            border-right: 4px solid var(--warning);
+        }
+
+        .notification.warning i {
+            color: var(--warning);
+        }
+
+        /* قسم الموقع */
+        .location-section {
+            background-color: var(--light);
+            text-align: center;
+        }
+
+        .location-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .location-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .location-card p {
+            color: var(--gray);
+        }
+
+        /* قسم سرعة التوصيل */
+        .speed-section {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-align: center;
+        }
+
+        .speed-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .speed-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .speed-stat {
+            text-align: center;
+        }
+
+        .speed-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .speed-label {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <img src="https://i.imgur.com/3M5Jx7c.png" alt="Sonic Speed" class="logo-img">
+                    Sonic Speed
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#features">المميزات</a></li>
+                    <li><a href="#how-to-order">كيفية الطلب</a></li>
+                    <li><a href="#orders">طلباتي</a></li>
+                    <li><a href="#app">التطبيق</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="user-info" id="userInfo">
+                        <i class="fas fa-user"></i>
+                        <span id="userName">زائر</span>
+                    </div>
+                    <button class="login-btn" id="loginBtn">تسجيل الدخول</button>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>توصيل سريع كالبرق في اللاذقية</h1>
+                <p>مع Sonic Speed، طلباتك تصل إليك بأسرع من البرق. اطلب من مطاعمك المفضلة واحصل على طلبك في أسرع وقت.</p>
+                <button class="cta-button pulse" id="orderBtn">
+                    ابدأ الطلب الآن
+                    <i class="fas fa-bolt sonic-run"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم سرعة التوصيل -->
+    <section class="section speed-section">
+        <div class="container">
+            <div class="speed-content">
+                <h2 class="section-title" style="color: white;">سرعة لا مثيل لها</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">نحن نفتخر بأننا الأسرع في توصيل الطلبات في اللاذقية. جرب خدماتنا وسترى الفرق!</p>
+                <div class="speed-stats">
+                    <div class="speed-stat">
+                        <div class="speed-number">15</div>
+                        <div class="speed-label">دقيقة متوسط التوصيل</div>
+                    </div>
+                    <div class="speed-stat">
+                        <div class="speed-number">98%</div>
+                        <div class="speed-label">رضا العملاء</div>
+                    </div>
+                    <div class="speed-stat">
+                        <div class="speed-number">24/7</div>
+                        <div class="speed-label">خدمة على مدار الساعة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الموقع -->
+    <section id="location" class="section location-section">
+        <div class="container">
+            <h2 class="section-title">خدماتنا في اللاذقية</h2>
+            <div class="location-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>نعمل في جميع أنحاء اللاذقية</h3>
+                <p>نقدم خدمات التوصيل السريع إلى جميع أحياء ومقاطعات مدينة اللاذقية. اطلب من أي مطعم وستصلك وجبتك إلى باب منزلك.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section id="features" class="section features">
+        <div class="container">
+            <h2 class="section-title">لماذا تختار Sonic Speed؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>توصيل سريع كالبرق</h3>
+                    <p>نضمن وصول طلبك في أسرع وقت ممكن مع متابعة حية لموقع التوصيل</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>أسعار تنافسية</h3>
+                    <p>أسعارنا مناسبة للجميع بدون رسوم خفية وخصومات حصرية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>تطبيق سهل</h3>
+                    <p>تطبيق بسيط وسهل الاستخدام للجميع مع دفع إلكتروني آمن</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم كيفية الطلب -->
+    <section id="how-to-order" class="section how-to-order">
+        <div class="container">
+            <h2 class="section-title">كيفية الطلب</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>اختر مطعمك</h3>
+                    <p>تصفح قائمة المطاعم المتاحة واختر ما يناسبك</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>اطلب وجبتك</h3>
+                    <p>اختر الوجبات المفضلة لديك وأضفها إلى سلة التسوق</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>استلم طلبك</h3>
+                    <p>استلم طلبك في أسرع وقت في المكان الذي تحدده</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الطلبات السابقة -->
+    <section id="orders" class="section orders-section">
+        <div class="container">
+            <h2 class="section-title">طلباتي السابقة</h2>
+            <div class="orders-container">
+                <button class="order-toggle" id="ordersToggle">
+                    عرض الطلبات السابقة
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="orders-list" id="ordersList">
+                    <!-- سيتم إضافة الطلبات ديناميكيًا هنا -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التطبيق -->
+    <section id="app" class="section app-section">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-text">
+                    <h2 class="section-title" style="color: white;">حمّل تطبيقنا</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">حمّل تطبيق Sonic Speed الآن واطلب وجبتك المفضلة في أي وقت ومن أي مكان. استمتع بتجربة مستخدم فريدة وعروض حصرية.</p>
+                    <div class="app-buttons">
+                        <div class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <div>
+                                <div style="font-size: 0.8rem;">حمّله من</div>
+                                <div style="font-weight: bold;">App Store</div>
+                            </div>
+                        </div>
+                        <div class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <div>
+                                <div style="font-size: 0.8rem;">حمّله من</div>
+                                <div style="font-weight: bold;">Google Play</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-image">
+                    <img src="https://via.placeholder.com/400x600/0066cc/FFFFFF?text=Sonic+Speed+App" alt="تطبيق Sonic Speed">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sonic Speed - اللاذقية</h3>
+                    <p>منصة توصيل الطلبات الأسرع في اللاذقية، نقدم لكم أفضل خدمة توصيل سريعة وموثوقة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#how-to-order">كيفية الطلب</a></li>
+                        <li><a href="#orders">طلباتي</a></li>
+                        <li><a href="#app">التطبيق</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>خدماتنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">توصيل المطاعم</a></li>
+                        <li><a href="#">توصيل البقالة</a></li>
+                        <li><a href="#">توصيل الصيدليات</a></li>
+                        <li><a href="#">طلبات خاصة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +963 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@sonicspeed.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> اللاذقية، سوريا</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Sonic Speed - اللاذقية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نموذج الطلب -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>ابدأ طلبك الآن</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="customerName">اسمك</label>
+                    <input type="text" class="form-control" id="customerName" placeholder="أدخل اسمك" required>
+                </div>
+                <div class="form-group">
+                    <label for="restaurant">اسم المطعم</label>
+                    <input type="text" class="form-control" id="restaurant" placeholder="أدخل اسم المطعم" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemName">اسم الطلب</label>
+                    <input type="text" class="form-control" id="itemName" placeholder="أدخل اسم الطلب (مثال: بيتزا، برجر)" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemType">نوع الطلب</label>
+                    <select class="form-control" id="itemType" required>
+                        <option value="">اختر نوع الطلب</option>
+                        <option value="وجبة">وجبة</option>
+                        <option value="مشروب">مشروب</option>
+                        <option value="حلويات">حلويات</option>
+                        <option value="بقالة">بقالة</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">الكمية</label>
+                    <input type="number" class="form-control" id="quantity" placeholder="أدخل الكمية" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="specialRequest">طلب خاص (اختياري)</label>
+                    <textarea class="form-control" id="specialRequest" placeholder="إذا كان طلبك لا ينتمي للأنواع المذكورة أعلاه، اكتب طلبك هنا" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="address">العنوان التفصيلي</label>
+                    <input type="text" class="form-control" id="address" placeholder="أدخل عنوانك بالتفصيل في اللاذقية" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="أدخل رقم هاتفك" required>
+                </div>
+                <button type="submit" class="submit-btn">
+                    تأكيد الطلب
+                    <i class="fas fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- إشعارات -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <div class="notification-content">
+            <h4>تم استلام طلبك!</h4>
+            <p>سيتم تحديث حالة الطلب تباعاً</p>
+        </div>
+    </div>
+
+    <div class="notification warning" id="confirmationNotification">
+        <i class="fas fa-bell"></i>
+        <div class="notification-content">
+            <h4>تم تأكيد طلبك!</h4>
+            <p>تم استلام طلبك من قبل الشركة وتم إضافة رسوم التوصيل</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const orderBtn = document.getElementById('orderBtn');
+            const orderModal = document.getElementById('orderModal');
+            const closeModal = document.getElementById('closeModal');
+            const orderForm = document.getElementById('orderForm');
+            const header = document.getElementById('header');
+            const ordersToggle = document.getElementById('ordersToggle');
+            const ordersList = document.getElementById('ordersList');
+            const notification = document.getElementById('notification');
+            const confirmationNotification = document.getElementById('confirmationNotification');
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // تحميل بيانات المستخدم من localStorage
+            let userData = JSON.parse(localStorage.getItem('sonicUserData')) || {};
+            let orders = JSON.parse(localStorage.getItem('sonicOrders')) || [];
+            
+            // تعبئة بيانات المستخدم إذا كانت موجودة
+            if (userData.name) {
+                document.getElementById('customerName').value = userData.name;
+                userName.textContent = userData.name;
+            }
+            if (userData.phone) {
+                document.getElementById('phone').value = userData.phone;
+            }
+            if (userData.address) {
+                document.getElementById('address').value = userData.address;
+            }
+            
+            // فتح نموذج الطلب
+            orderBtn.addEventListener('click', function() {
+                orderModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // إغلاق نموذج الطلب
+            closeModal.addEventListener('click', function() {
+                orderModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // إغلاق النموذج عند النقر خارج المحتوى
+            orderModal.addEventListener('click', function(e) {
+                if (e.target === orderModal) {
+                    orderModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // معالجة نموذج الطلب
+            orderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const customerName = document.getElementById('customerName').value;
+                const restaurant = document.getElementById('restaurant').value;
+                const itemName = document.getElementById('itemName').value;
+                const itemType = document.getElementById('itemType').value;
+                const quantity = document.getElementById('quantity').value;
+                const specialRequest = document.getElementById('specialRequest').value;
+                const address = document.getElementById('address').value;
+                const phone = document.getElementById('phone').value;
+                
+                if(customerName && restaurant && itemName && itemType && quantity && address && phone) {
+                    // حفظ بيانات المستخدم
+                    userData = {
+                        name: customerName,
+                        phone: phone,
+                        address: address
+                    };
+                    localStorage.setItem('sonicUserData', JSON.stringify(userData));
+                    userName.textContent = customerName;
+                    
+                    // إنشاء طلب جديد
+                    const newOrder = {
+                        id: Date.now(),
+                        customerName: customerName,
+                        restaurant: restaurant,
+                        itemName: itemName,
+                        itemType: itemType,
+                        quantity: quantity,
+                        specialRequest: specialRequest,
+                        address: address,
+                        phone: phone,
+                        status: 'pending',
+                        deliveryCharge: null,
+                        date: new Date().toLocaleString('ar-SA')
+                    };
+                    
+                    // إضافة الطلب إلى القائمة
+                    orders.unshift(newOrder);
+                    localStorage.setItem('sonicOrders', JSON.stringify(orders));
+                    
+                    // إظهار الإشعار
+                    showNotification(notification);
+                    
+                    // إغلاق النموذج
+                    orderModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    
+                    // تحديث قائمة الطلبات
+                    updateOrdersList();
+                    
+                    // محاكاة تأكيد الطلب من قبل الشركة بعد 5 ثوان
+                    setTimeout(() => {
+                        confirmOrder(newOrder.id);
+                    }, 5000);
+                }
+            });
+            
+            // تأكيد الطلب من قبل الشركة
+            function confirmOrder(orderId) {
+                const orderIndex = orders.findIndex(order => order.id === orderId);
+                if (orderIndex !== -1) {
+                    // إضافة رسوم التوصيل (بين 1000 و 3000 ل.س)
+                    const deliveryCharge = Math.floor(Math.random() * 2000) + 1000;
+                    orders[orderIndex].status = 'confirmed';
+                    orders[orderIndex].deliveryCharge = deliveryCharge;
+                    localStorage.setItem('sonicOrders', JSON.stringify(orders));
+                    
+                    // إظهار إشعار التأكيد
+                    showNotification(confirmationNotification);
+                    
+                    // تحديث قائمة الطلبات
+                    updateOrdersList();
+                    
+                    // محاكاة تجهيز الطلب بعد 10 ثوان
+                    setTimeout(() => {
+                        processOrder(orderId);
+                    }, 10000);
+                }
+            }
+            
+            // تجهيز الطلب
+            function processOrder(orderId) {
+                const orderIndex = orders.findIndex(order => order.id === orderId);
+                if (orderIndex !== -1) {
+                    orders[orderIndex].status = 'processing';
+                    localStorage.setItem('sonicOrders', JSON.stringify(orders));
+                    updateOrdersList();
+                    
+                    // محاكاة اكتمال الطلب بعد 15 ثوان
+                    setTimeout(() => {
+                        completeOrder(orderId);
+                    }, 15000);
+                }
+            }
+            
+            // اكتمال الطلب
+            function completeOrder(orderId) {
+                const orderIndex = orders.findIndex(order => order.id === orderId);
+                if (orderIndex !== -1) {
+                    orders[orderIndex].status = 'completed';
+                    localStorage.setItem('sonicOrders', JSON.stringify(orders));
+                    updateOrdersList();
+                }
+            }
+            
+            // عرض/إخفاء قائمة الطلبات
+            ordersToggle.addEventListener('click', function() {
+                ordersList.classList.toggle('active');
+                const icon = ordersToggle.querySelector('i');
+                if (ordersList.classList.contains('active')) {
+                    icon.className = 'fas fa-chevron-up';
+                    updateOrdersList();
+                } else {
+                    icon.className = 'fas fa-chevron-down';
+                }
+            });
+            
+            // تحديث قائمة الطلبات
+            function updateOrdersList() {
+                ordersList.innerHTML = '';
+                
+                if (orders.length === 0) {
+                    ordersList.innerHTML = '<p style="text-align: center; color: var(--gray);">لا توجد طلبات سابقة</p>';
+                    return;
+                }
+                
+                orders.forEach(order => {
+                    const orderItem = document.createElement('div');
+                    orderItem.className = 'order-item';
+                    
+                    let statusClass = 'status-pending';
+                    let statusText = 'قيد الانتظار';
+                    
+                    if (order.status === 'confirmed') {
+                        statusClass = 'status-confirmed';
+                        statusText = 'تم التأكيد';
+                    } else if (order.status === 'processing') {
+                        statusClass = 'status-processing';
+                        statusText = 'قيد التجهيز';
+                    } else if (order.status === 'completed') {
+                        statusClass = 'status-completed';
+                        statusText = 'مكتمل';
+                    }
+                    
+                    orderItem.innerHTML = `
+                        <div class="order-header">
+                            <h3>${order.restaurant}</h3>
+                            <span class="order-status ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="order-details">
+                            <div class="order-detail">
+                                <span class="order-label">الطلب</span>
+                                <span class="order-value">${order.itemName}</span>
+                            </div>
+                            <div class="order-detail">
+                                <span class="order-label">النوع</span>
+                                <span class="order-value">${order.itemType}</span>
+                            </div>
+                            <div class="order-detail">
+                                <span class="order-label">الكمية</span>
+                                <span class="order-value">${order.quantity}</span>
+                            </div>
+                            <div class="order-detail">
+                                <span class="order-label">التاريخ</span>
+                                <span class="order-value">${order.date}</span>
+                            </div>
+                        </div>
+                        ${order.deliveryCharge ? `
+                        <div class="order-detail" style="margin-top: 1rem;">
+                            <span class="order-label">رسوم التوصيل</span>
+                            <span class="order-value delivery-charge">${order.deliveryCharge} ل.س</span>
+                        </div>
+                        ` : ''}
+                        ${order.specialRequest ? `
+                        <div class="order-detail" style="margin-top: 1rem;">
+                            <span class="order-label">طلب خاص</span>
+                            <span class="order-value">${order.specialRequest}</span>
+                        </div>
+                        ` : ''}
+                    `;
+                    
+                    ordersList.appendChild(orderItem);
+                });
+            }
+            
+            // عرض الإشعار
+            function showNotification(notificationElement) {
+                notificationElement.classList.add('active');
+                
+                setTimeout(() => {
+                    notificationElement.classList.remove('active');
+                }, 5000);
+            }
+            
+            // تأثير سلس للتمرير عند النقر على روابط التنقل
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // تأثير التمرير على الشريط العلوي
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+            
+            // تحديث قائمة الطلبات عند التحميل
+            updateOrdersList();
+        });
+    </script>
+</body>
+</html>
